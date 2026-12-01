@@ -1,0 +1,100 @@
+{% extends 'app/base.html' %} {% block content %}
+
+<h2>All Books</h2>
+
+<a href="{% url 'add_book' %}" class="btn nav-btn">
+    + Add New Book
+</a>
+
+<br /><br />
+
+<form method="GET">
+  <input
+    type="text"
+    name="search"
+    placeholder="Search by title, author or ISBN"
+    value="{{ search|default:'' }}"
+  />
+
+  <select name="genre">
+    <option value="">All Genres</option>
+
+    {% for value, label in genres %}
+    <option
+      value="{{ value }}"
+      {%
+      if
+      selected_genre=""
+      ="value"
+      %}selected{%
+      endif
+      %}
+    >
+      {{ label }}
+    </option>
+    {% endfor %}
+  </select>
+
+  <button type="submit">Search</button>
+</form>
+
+<br />
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Title</th>
+    <th>Author</th>
+    <th>ISBN</th>
+    <th>Genre</th>
+    <th>Published Year</th>
+    <th>Copies</th>
+    <th>Availability</th>
+    <th>Actions</th>
+  </tr>
+
+  {% for book in books %}
+  <tr>
+    <td>{{ book.title }}</td>
+    <td>{{ book.author }}</td>
+    <td>{{ book.isbn }}</td>
+    <td>{{ book.genre }}</td>
+    <td>{{ book.published_year }}</td>
+    <td>{{ book.copies }}</td>
+
+    <td>
+      {% if book.availability %} Available {% else %} Not Available {% endif %}
+    </td>
+
+    <td>
+      <a href="{% url 'get_book' book.id %}">View Book</a>
+    </td>
+  </tr>
+
+  {% empty %}
+  <tr>
+    <td colspan="8">No books found.</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<br>
+
+{% if books.has_previous %}
+
+    <a href="?page=1&search={{ search|default:'' }}&genre={{ selected_genre|default:'' }}">First</a>
+
+    <a href="?page={{ books.previous_page_number }}&search={{ search|default:'' }}&genre={{ selected_genre|default:'' }}">Previous</a>
+
+{% endif %}
+
+Page {{ books.number }} of {{ books.paginator.num_pages }}
+
+{% if books.has_next %}
+
+    <a href="?page={{ books.next_page_number }}&search={{ search|default:'' }}&genre={{ selected_genre|default:'' }}">Next</a>
+
+    <a href="?page={{ books.paginator.num_pages }}&search={{ search|default:'' }}&genre={{ selected_genre|default:'' }}">Last</a>
+
+{% endif %}
+
+{% endblock %}

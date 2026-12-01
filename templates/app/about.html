@@ -1,0 +1,56 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<div class="about-page">
+
+    <section class="about-intro">
+        <h2>About Library</h2>
+        <p>
+            A library management application that helps
+            organize book records in one place. It provides an easy
+            way to add, view, update, delete and search books.
+        </p>
+    </section>
+
+    <h2 class="features-heading">What You Can Do</h2>
+
+    <section class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Manage Books</h3>
+            <p>Add new books and maintain your library collection easily.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Search & Filter</h3>
+            <p>Find books quickly using title, author, ISBN or genre.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✏️</div>
+            <h3>Update Records</h3>
+            <p>Edit book information whenever changes are needed.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>Book Details</h3>
+            <p>View complete information about each book in your collection.</p>
+        </div>
+
+    </section>
+
+    <section class="about-footer">
+        <h2>Keep Your Library Organized.</h2>
+        <p>Everything you need to manage your books, all in one place.</p>
+        <a href="{% url 'add_book' %}" class="about-btn">
+            Add Your First Book →
+        </a>
+    </section>
+
+</div>
+
+{% endblock %}

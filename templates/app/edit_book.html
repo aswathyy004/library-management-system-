@@ -1,0 +1,20 @@
+
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<div class="form-card">
+    <a href="{% url 'get_book' book.id %}" class="back-link">← Back</a>
+
+    <h2>Edit Book</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">Update Book</button>
+    </form>
+</div>
+
+{% endblock %}
